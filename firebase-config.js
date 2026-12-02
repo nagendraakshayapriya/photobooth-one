@@ -1,9 +1,10 @@
-// Paste your Firebase web app config here (README step 2).
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE.appspot.com",
-  messagingSenderId: "PASTE",
-  appId: "PASTE"
+  apiKey: "AIzaSyCq-iAwrF36skw5LZZs7kr-n3yG2hlHJE8",
+  authDomain: "photobooth-10383.firebaseapp.com",
+  projectId: "photobooth-10383",
+  storageBucket: "photobooth-10383.firebasestorage.app",
+  messagingSenderId: "255390799556",
+  appId: "1:255390799556:web:58b980f0b549a5e0945b91"
 };
+
+window.ADMIN_EMAILS = ["nagendraakshaya9@gmail.com"];
