@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function tsOk(t) { return t is number && t > request.time.toMillis() - 86400000 && t < request.time.toMillis() + 86400000; }
+
+    // The shared wall: anyone with the link can read and add a strip. Nobody can edit or delete from the website.
+    match /strips/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['img','name','color','ts'])
+        && request.resource.data.keys().hasAll(['img','name','color','ts'])
+        && request.resource.data.img is string && request.resource.data.img.size() < 300000
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30
+        && request.resource.data.color is string && request.resource.data.color.size() <= 9
+        && tsOk(request.resource.data.ts);
+      allow update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
